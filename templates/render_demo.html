@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Recommendation Studio</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#142b28;font:16px/1.55 system-ui,sans-serif}
+    a{color:inherit}header{background:#142b28;color:#f5f9ef;padding:19px 24px}header div,main{max-width:1000px;margin:auto}
+    header div{display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{font-size:18px}header a{font-size:14px}
+    main{padding:48px 24px 70px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#49695c}
+    h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.055em;margin:9px 0 14px;max-width:700px}
+    p{color:#465b54;margin:0 0 18px}.panel{background:white;border:1px solid #d8e1d5;border-radius:19px;padding:24px;margin-top:24px}
+    form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:180px;border:1px solid #aebfb2;border-radius:10px;padding:13px;font:inherit}
+    button,.chip{border:0;border-radius:10px;background:#183d32;color:white;padding:13px 19px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+    button:hover,.chip:hover{background:#285947}.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{background:#e5eee2;color:#244438;padding:7px 11px;font-size:13px;border-radius:99px}.chip:hover{color:white}
+    h2{font-size:25px;letter-spacing:-.035em;margin:30px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .card{background:white;border:1px solid #d8e1d5;border-radius:15px;padding:16px}.card .mark{height:65px;display:grid;place-items:center;background:#e5eee2;border-radius:10px;color:#315a44;font-size:24px;font-weight:750;margin-bottom:12px}
+    .score{color:#50665b;font-size:13px;margin-top:6px}.notice{margin-top:14px;color:#783d22}footer{color:#596a60;font-size:13px;margin-top:35px}
+    :focus-visible{outline:3px solid #75a943;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header><div><strong>Recommendation Studio</strong><a href="https://github.com/Kartiksingh007/Customer_Segmentation_And_Recommendation-System">GitHub source ↗</a></div></header>
+  <main>
+    <div class="eyebrow">Retail analytics · Portfolio demo</div>
+    <h1>Find similar products</h1>
+    <p>Explore recommendations based on patterns in retail purchase history.</p>
+    <section class="panel" aria-label="Product search">
+      <form action="/" method="get">
+        <input name="product" value="{{ query }}" placeholder="Enter a product name" aria-label="Product name" maxlength="250" required>
+        <button type="submit">Find similar</button>
+      </form>
+      <p style="margin:15px 0 0">Try a popular product</p>
+      <div class="examples">{% for name in examples %}<a class="chip" href="{{ url_for('home', product=name) }}">{{ name }}</a>{% endfor %}</div>
+      {% if query and results is none %}
+        <p class="notice">Product not found. Try one of these matches.</p>
+        <div class="examples">{% for name in suggestions %}<a class="chip" href="{{ url_for('home', product=name) }}">{{ name }}</a>{% endfor %}</div>
+      {% endif %}
+    </section>
+    {% if results is not none %}
+      <h2>Similar to {{ query }}</h2>
+      {% if results %}<div class="grid">{% for item in results %}
+        <article class="card"><div class="mark" aria-hidden="true">{{ item.name[:2] }}</div><strong>{{ item.name }}</strong><div class="score">Similarity {{ '%.1f'|format(item.score * 100) }}%</div></article>
+      {% endfor %}</div>{% else %}<p>No similar products were found.</p>{% endif %}
+    {% endif %}
+    <footer>Built with Python, Flask and cosine similarity. Dataset from the project repository.</footer>
+  </main>
+</body>
+</html>
