@@ -104,7 +104,7 @@ Windows:
 python -m flask --app render_app run --port 5000
 ```
 
-Open http://127.0.0.1:5000 in your browser.
+Open the live demo at [https://customer-segmentation-and-recommendation-lopc.onrender.com/](https://customer-segmentation-and-recommendation-lopc.onrender.com/).
 
 ## API
 
